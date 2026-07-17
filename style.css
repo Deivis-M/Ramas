@@ -1,3 +1,221 @@
-body { font-family: sans-serif; background-color: #f4f4f4; color: #333; padding: 20px; }
-.comando { background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid #2ecc71; border-radius: 4px; }
-h1 { color: #2c3e50; }
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #EDF1EF;
+  --surface: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #5B6472;
+  --line: #C7D0CB;
+  --rail: #AEB9B2;
+
+  --setup: #6C5CE7;
+  --setup-bg: #F1EEFC;
+  --remoto: #2F80ED;
+  --remoto-bg: #EAF2FE;
+  --prep: #C9861A;
+  --prep-bg: #FBF1DF;
+  --add-diff: #2F9E5C;
+
+  --font-display: 'JetBrains Mono', 'Courier New', monospace;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 56px 24px 40px;
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.85em;
+  background: var(--setup);
+  margin-left: 6px;
+  animation: parpadeo 1s step-end infinite;
+  vertical-align: -0.1em;
+}
+
+@keyframes parpadeo {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.subtitulo {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.diffstat {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 18px 0 0;
+}
+
+.diffstat .add {
+  color: var(--add-diff);
+  font-weight: 700;
+  background: #E7F6EC;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ---------- Contenido ---------- */
+main#contenedor {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  position: relative;
+}
+
+.rama-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 24px 44px;
+}
+
+.rama-label strong {
+  color: var(--ink);
+}
+
+/* Línea vertical tipo "grafo de commits" */
+main#contenedor::before {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: 40px;
+  left: 43px;
+  width: 2px;
+  background: var(--rail);
+}
+
+.comando {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 26px 22px 26px;
+  margin: 0 0 22px 44px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.comando:hover {
+  transform: translateX(2px);
+  box-shadow: 0 6px 18px rgba(27, 36, 48, 0.08);
+}
+
+/* Nodo (commit dot) que conecta con la línea vertical */
+.comando::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: -34px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--rail);
+}
+
+.comando[data-categoria="configuracion"]::before { border-color: var(--setup); }
+.comando[data-categoria="remoto"]::before { border-color: var(--remoto); }
+.comando[data-categoria="preparacion"]::before { border-color: var(--prep); }
+
+.etiqueta {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.comando[data-categoria="configuracion"] .etiqueta { color: var(--setup); background: var(--setup-bg); }
+.comando[data-categoria="remoto"] .etiqueta { color: var(--remoto); background: var(--remoto-bg); }
+.comando[data-categoria="preparacion"] .etiqueta { color: var(--prep); background: var(--prep-bg); }
+
+.comando h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.comando h2::before {
+  content: "$ ";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.comando p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 28px 24px 48px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 560px) {
+  main#contenedor::before { left: 19px; }
+  .comando { margin-left: 30px; padding: 18px 18px 18px 20px; }
+  .comando::before { left: -21px; width: 10px; height: 10px; }
+  .rama-label { margin-left: 30px; }
+  header { padding: 40px 18px 30px; }
+}
+
+/* ---------- Accesibilidad ---------- */
+:focus-visible {
+  outline: 2px solid var(--setup);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; opacity: 1; }
+  .comando { transition: none; }
+}

@@ -4,27 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guía de Comandos Git</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Diccionario Git Interactiva</h1>
-        <p>Aprendiendo a trabajar con ramas</p>
+        <div class="header-inner">
+            <p class="eyebrow">$ man git · guía de referencia</p>
+            <h1>Diccionario Git<span class="cursor" aria-hidden="true"></span></h1>
+            <p class="subtitulo">Aprendiendo a trabajar con ramas, paso a paso</p>
+            <p class="diffstat" aria-hidden="true"><span class="add">+3</span> comandos añadidos</p>
+        </div>
     </header>
+
     <main id="contenedor">
-        <section class="comando">
+        <p class="rama-label">rama: <strong>main</strong></p>
+
+        <section class="comando" data-categoria="configuracion">
+            <span class="etiqueta">🛠️ configuración local</span>
             <h2>git init</h2>
             <p>Inicializa un nuevo repositorio local en la carpeta actual.</p>
         </section>
-        <section class="comando">
+
+        <section class="comando" data-categoria="remoto">
+            <span class="etiqueta">📥 remoto</span>
             <h2>git clone</h2>
             <p>Descarga una copia exacta de un repositorio remoto.</p>
         </section>
-        <section class="comando">
+
+        <section class="comando" data-categoria="preparacion">
+            <span class="etiqueta">📦 preparación</span>
             <h2>git add</h2>
             <p>Prepara los cambios (staging) para ser incluidos en el próximo commit.</p>
         </section>
+
         <!-- Aquí los estudiantes agregarán más comandos luego -->
     </main>
+
+    <footer>
+        <p>Sigue agregando commits a esta guía.</p>
+    </footer>
 </body>
 </html>
