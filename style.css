@@ -14,6 +14,8 @@
   --prep: #C9861A;
   --prep-bg: #FBF1DF;
   --add-diff: #2F9E5C;
+  --commit: #27AE60;
+  --commit-bg: #EAF8EF;
 
   --font-display: 'JetBrains Mono', 'Courier New', monospace;
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -189,6 +191,15 @@ main#contenedor::before {
   margin: 0;
   color: var(--muted);
   font-size: 0.98rem;
+}
+
+.comando[data-categoria="commit"]::before {
+  border-color: var(--commit);
+}
+
+.comando[data-categoria="commit"] .etiqueta {
+  color: var(--commit);
+  background: var(--commit-bg);
 }
 
 /* ---------- Footer ---------- */
